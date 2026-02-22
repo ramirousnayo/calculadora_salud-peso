@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Peso Ideal | Premium</title>
+    <meta name="description"
+        content="Calcula tu peso ideal basado en múltiples fórmulas científicas y tu rango de IMC saludable.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-tools">
+            <div class="unit-toggle">
+                <button type="button" class="unit-btn active" id="unit-metric"
+                    onclick="setUnits('metric')">Métrico</button>
+                <button type="button" class="unit-btn" id="unit-imperial"
+                    onclick="setUnits('imperial')">Imperial</button>
+            </div>
+        </div>
+        <h1>Salud & Peso</h1>
+        <p class="subtitle">Descubre tu peso saludable basándote en ciencia</p>
+
+        <label>Género</label>
+        <div class="gender-toggle">
+            <button type="button" class="gender-btn active" id="btn-male" onclick="setGender('male')">Hombre</button>
+            <button type="button" class="gender-btn" id="btn-female" onclick="setGender('female')">Mujer</button>
+        </div>
+
+        <div class="input-group">
+            <label for="age">Edad</label>
+            <input type="number" id="age" placeholder="25" min="1" max="120">
+        </div>
+
+        <div class="input-group">
+            <label id="label-height" for="height">Altura (cm)</label>
+            <input type="number" id="height" placeholder="175" min="50" max="250">
+        </div>
+
+        <div class="input-group">
+            <label id="label-weight" for="weight">Peso Actual (kg)</label>
+            <input type="number" id="weight" placeholder="75" min="20" max="300">
+        </div>
+
+        <div class="input-group">
+            <label id="label-waist" for="waist">Cintura (cm)</label>
+            <input type="number" id="waist" placeholder="85" min="30" max="200">
+        </div>
+
+        <div class="input-group">
+            <label for="activity">Nivel de Actividad</label>
+            <select id="activity">
+                <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+                <option value="1.375">Ligero (1-3 días a la semana)</option>
+                <option value="1.55">Moderado (3-5 días a la semana)</option>
+                <option value="1.725">Fuerte (6-7 días a la semana)</option>
+                <option value="1.9">Muy fuerte (atleta, trabajo físico)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="goal">Objetivo</label>
+            <select id="goal">
+                <option value="maintain">Mantener Peso</option>
+                <option value="lose">Perder Grasa (-500 kcal)</option>
+                <option value="gain">Ganar Músculo (+300 kcal)</option>
+            </select>
+        </div>
+
+        <div class="results-card" id="results">
+            <div class="bmi-status-container">
+                <div class="formula-label">Estado de IMC actual</div>
+                <div class="bmi-gauge">
+                    <div class="bmi-pointer" id="bmi-pointer"></div>
+                </div>
+                <div class="bmi-labels">
+                    <span>Bajo</span>
+                    <span>Normal</span>
+                    <span>Sobrep.</span>
+                    <span>Obes.</span>
+                </div>
+            </div>
+
+            <div class="main-result">
+                <div class="formula-label">Promedio Ideal</div>
+                <div class="weight-value" id="avg-weight">--</div>
+                <div class="weight-unit">kilogramos</div>
+            </div>
+
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <div class="formula-label">Robinson</div>
+                    <div class="formula-value" id="val-robinson">-- kg</div>
+                </div>
+                <div class="formula-item">
+                    <div class="formula-label">Miller</div>
+                    <div class="formula-value" id="val-miller">-- kg</div>
+                </div>
+                <div class="formula-item">
+                    <div class="formula-label">Devine</div>
+                    <div class="formula-value" id="val-devine">-- kg</div>
+                </div>
+                <div class="formula-item">
+                    <div class="formula-label">Rango IMC</div>
+                    <div class="formula-value" id="val-bmi">-- kg</div>
+                </div>
+            </div>
+
+            <div class="nutrition-grid">
+                <div class="nutrition-item">
+                    <div class="formula-label">
+                        Metabolismo (BMR)
+                        <span class="info-icon" data-tooltip="Calorías que tu cuerpo quema en reposo total.">i</span>
+                    </div>
+                    <div class="formula-value" id="val-bmr">--</div>
+                </div>
+                <div class="nutrition-item">
+                    <div class="formula-label">
+                        Gasto Total (TDEE)
+                        <span class="info-icon"
+                            data-tooltip="Calorías totales considerando tu nivel de actividad y objetivo.">i</span>
+                    </div>
+                    <div class="formula-value" id="val-tdee">--</div>
+                </div>
+                <div class="nutrition-item">
+                    <div class="formula-label">
+                        Cintura/Altura (WHtR)
+                        <span class="info-icon"
+                            data-tooltip="Relación cintura-altura. Idealmente debe ser inferior a 0.50.">i</span>
+                    </div>
+                    <div class="formula-value" id="val-whtr">--</div>
+                </div>
+                <div class="nutrition-item">
+                    <div class="formula-label">
+                        Agua Diaria
+                        <span class="info-icon"
+                            data-tooltip="Consumo de agua estimado para mantener la hidratación.">i</span>
+                    </div>
+                    <div class="formula-value" id="val-water">--</div>
+                </div>
+            </div>
+
+            <div class="macro-dashboard" id="macro-dashboard">
+                <div class="formula-label">Distribución de Macros</div>
+                <div class="macro-bars">
+                    <div class="macro-bar protein" id="bar-protein"></div>
+                    <div class="macro-bar carbs" id="bar-carbs"></div>
+                    <div class="macro-bar fat" id="bar-fat"></div>
+                </div>
+                <div class="macro-values">
+                    <div class="macro-info">
+                        <span class="dot protein"></span>
+                        <span id="txt-protein">Proteína: --g</span>
+                    </div>
+                    <div class="macro-info">
+                        <span class="dot carbs"></span>
+                        <span id="txt-carbs">Carbos: --g</span>
+                    </div>
+                    <div class="macro-info">
+                        <span class="dot fat"></span>
+                        <span id="txt-fat">Grasas: --g</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="education-section">
+            <h3>¿Cómo interpretar tus resultados?</h3>
+            <div class="guide-item">
+                <strong>IMC (Índice de Masa Corporal):</strong> Una medida general basada en peso y altura. No distingue
+                entre músculo y grasa.
+            </div>
+            <div class="guide-item">
+                <strong>WHtR (Cintura/Altura):</strong> Un predictor más preciso de salud cardiaca. Mantenerlo debajo de
+                0.50 reduce riesgos metabólicos.
+            </div>
+            <div class="guide-item">
+                <strong>Distribución de Macros:</strong> Proteína para músculo, carbohidratos para energía y grasas para
+                funciones hormonales.
+            </div>
+
+            <p class="disclaimer">
+                <strong>Aviso:</strong> Esta herramienta es informativa y educativa. No sustituye el consejo médico
+                profesional. Consulta con un nutricionista antes de iniciar cambios drásticos en tu dieta.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.log('Error registrante SW', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
